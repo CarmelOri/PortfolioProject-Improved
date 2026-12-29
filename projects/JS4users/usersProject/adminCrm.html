@@ -126,6 +126,7 @@
 </head>
 
 <body>
+<p style="position:relative;z-index:10;margin:10px auto;padding:8px 14px;max-width:520px;background:#ffe6ac;color:#44310b;border-radius:6px;text-align:center;font:14px/1.4 system-ui">Demo only: data is stored in this browser. Use fictional details and a made-up password — do not enter real credentials.</p>
     <h1>Admin CRM - User Management</h1>
     <table id="usersTable">
         <thead>
@@ -144,29 +145,17 @@
     </table>
 
     <script>
-        let users = JSON.parse(localStorage.getItem("users")) || [];
-        let dataForTable = "";
-        users.forEach((user, index) => {
-            dataForTable += `
-            <tr>
-                <td data-label="Name">${user.name}</td>
-                <td data-label="Username">${user.username}</td>
-                <td data-label="Email">${user.email}</td>
-                <td data-label="Last Logged">${user.lastLogged}</td>
-                <td data-label="Is Admin">${user.isAdmin}</td>
-                <td data-label="Action">
-                    <button class="deleteButton" onclick="deleteUser(${index})">DELETE</button>
-                </td>
-            </tr>
-        `;
+        let users = JSON.parse(localStorage.getItem("portfolio-improved:demo:users")) || [];
+        const tableBody=document.getElementById("tableDataBody");
+        users.forEach((user,index)=>{
+            const row=document.createElement('tr');
+            [["Name",user.name],["Username",user.username],["Email",user.email],["Last Logged",user.lastLogged],["Is Admin",user.isAdmin]].forEach(([label,value])=>{const cell=document.createElement('td');cell.dataset.label=label;cell.textContent=String(value??'');row.appendChild(cell);});
+            const cell=document.createElement('td');cell.dataset.label='Action';const button=document.createElement('button');button.className='deleteButton';button.textContent='DELETE';button.addEventListener('click',()=>deleteUser(index));cell.appendChild(button);row.appendChild(cell);tableBody.appendChild(row);
         });
-        let tableBody = document.getElementById("tableDataBody");
-        tableBody.innerHTML = dataForTable;
-
-        function deleteUser(index) {
+                function deleteUser(index) {
             if (confirm("Are you sure you want to delete this user?")) {
                 users.splice(index, 1);
-                localStorage.setItem("users", JSON.stringify(users));
+                localStorage.setItem("portfolio-improved:demo:users", JSON.stringify(users));
                 location.reload();
             }
         }

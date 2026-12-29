@@ -64,6 +64,7 @@
 </head>
 
 <body>
+<p style="position:relative;z-index:10;margin:10px auto;padding:8px 14px;max-width:520px;background:#ffe6ac;color:#44310b;border-radius:6px;text-align:center;font:14px/1.4 system-ui">Demo only: data is stored in this browser. Use fictional details and a made-up password — do not enter real credentials.</p>
     <div class="register-container">
         <h2>Register</h2>
         <form>
@@ -109,7 +110,7 @@
                 return false;
             }
 
-            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let users = JSON.parse(localStorage.getItem("portfolio-improved:demo:users")) || [];
             let userWithSameUsername = users.find(
                 (user) => user.username == username
             );
@@ -142,14 +143,15 @@
             };
 
 
-            let users = JSON.parse(localStorage.getItem("users"));
+            let users = JSON.parse(localStorage.getItem("portfolio-improved:demo:users"));
             if (users == null) {
                 users = [];
             }
 
 
             users.push(newUser);
-            localStorage.setItem("users", JSON.stringify(users));
+            localStorage.setItem("portfolio-improved:demo:users", JSON.stringify(users));
+            localStorage.setItem("portfolio-improved:demo:currentUser",JSON.stringify({username}));
             window.location.href = "./index.html";
         }
 

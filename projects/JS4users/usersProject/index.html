@@ -166,6 +166,7 @@
 
 
 <body>
+<p style="position:relative;z-index:10;margin:10px auto;padding:8px 14px;max-width:520px;background:#ffe6ac;color:#44310b;border-radius:6px;text-align:center;font:14px/1.4 system-ui">Demo only: data is stored in this browser. Use fictional details and a made-up password — do not enter real credentials.</p>
     <a href="login.html"><button id="logoutButton">Logout</button></a>
     <h1>Welcome!</h1>
     <div class="gallery" id="photoGallery">
@@ -190,7 +191,7 @@
 
         const gallery = document.getElementById('photoGallery');
 
-        const userLikes = JSON.parse(localStorage.getItem('userLikes')) || {};
+        const userLikes = JSON.parse(localStorage.getItem('portfolio-improved:demo:userLikes')) || {};
 
         photos.forEach(photo => {
             const photoDiv = document.createElement('div');
@@ -211,13 +212,13 @@
                 const photoId = e.target.closest('button').dataset.id;
                 userLikes[photoId] = !userLikes[photoId];
 
-                localStorage.setItem('userLikes', JSON.stringify(userLikes));
+                localStorage.setItem('portfolio-improved:demo:userLikes', JSON.stringify(userLikes));
 
                 window.location.reload();
             }
         });
 
-        const username = JSON.parse(localStorage.getItem('currentUser'))?.username || 'User';
+        const username = JSON.parse(localStorage.getItem('portfolio-improved:demo:currentUser'))?.username || 'User';
         document.getElementById('greeting').textContent = `Welcome, ${username}!`;
     </script>
 </body>

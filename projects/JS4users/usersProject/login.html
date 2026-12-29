@@ -75,6 +75,7 @@
 </head>
 
 <body>
+<p style="position:relative;z-index:10;margin:10px auto;padding:8px 14px;max-width:520px;background:#ffe6ac;color:#44310b;border-radius:6px;text-align:center;font:14px/1.4 system-ui">Demo only: data is stored in this browser. Use fictional details and a made-up password — do not enter real credentials.</p>
     <div class="login-container">
         <h2>Login</h2>
         <form>
@@ -103,7 +104,7 @@
             if (username === adminUsername && password === adminPassword) {
                 location.href = "./adminCrm.html";
             } else {
-                let users = JSON.parse(localStorage.getItem("users")) || [];
+                let users = JSON.parse(localStorage.getItem("portfolio-improved:demo:users")) || [];
 
 
                 let userThatTryToLogin = users.find(
@@ -112,6 +113,9 @@
 
 
                 if (userThatTryToLogin) {
+                    localStorage.setItem("portfolio-improved:demo:currentUser", JSON.stringify({username:userThatTryToLogin.username}));
+                    userThatTryToLogin.lastLogged=new Date().toISOString();
+                    localStorage.setItem("portfolio-improved:demo:users",JSON.stringify(users));
                     location.href = "./index.html";
                 } else {
                     alert("Incorrect username or password");
