@@ -1,190 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ori Carmel - Portfolio</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="main.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ori Carmel's original 2024 portfolio of HTML, CSS and JavaScript projects, refreshed for mobile.">
+  <title>Ori Carmel — Portfolio</title><link rel="stylesheet" href="main.css">
 </head>
-
-
 <body>
-    <nav id="topNav" class="navbar navbar-expand-lg">
-        <div class="nav-container">
-            <div class="left-nav">
-                <span id="navSpan">
-                    <img src="images/myPictureSquare.jpg" alt="My Picture" width="50" class="profile-pic">
-                    Ori Carmel
-                </span>
-            </div>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon">&#9776;</span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#main">Main</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about-me">About Me</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#projects">My Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact-me">Contact Me</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="container">
-        <section id="main">
-            <img src="images/background4.png" alt="Portfolio Background" class="background-img">
-            <h1>My Portfolio</h1>
-            <p id="portfolioDes">Welcome to my portfolio!<br> Here (down below) you can find my works and projects in
-                JavaScript, HTML and CSS. <br>
-                Hope you will enjoy, and maybe hire me for a job? no pressure.</p>
-        </section>
-        <section id="logos">
-            <h2>TOOLS & TECHNOLOGIES IN USE:</h2>
-            <div class="logos-container">
-                <img src="images/htmlLogoFinal.png" alt="HTML Logo" width="50">
-                <img src="images/cssLogoFinal.png" alt="CSS Logo" width="50">
-                <img src="images/bootstrapFinal.png" alt="Bootstrap Logo" width="50">
-                <img src="images/sassLogoFinal.png" alt="SASS Logo" width="50">
-                <img src="images/javascriptFinal.png" alt="HTML Logo" width="50">
-            </div>
-        </section>
-        <section id="about-me">
-            <div class="about-me-text">
-                <h1>About Me</h1>
-                <p>Hello! My name is Ori Carmel, I am a new programmer and web designer, taking my first steps in this
-                    awesome
-                    and big world. I am 26 years old from Kiryat Ono, and when I am not programming, I'm probably
-                    playing my
-                    bass or listening to music.</p>
-            </div>
-            <div class="about-me-image">
-                <img src="images/meWithBackgroundFull.jpg" alt="About Me Picture" class="bigPicture">
-                <a href="OriCarmel-Resume.pdf" class="resume-link" target="_blank">Click here to download
-                    my CV!</a>
-            </div>
-        </section>
-        <section id="projects">
-            <h1>My Projects:</h1>
-            <h2>HTML & CSS Projects</h2>
-            <div class="projects-grid">
-                <div class="project-container">
-                    <img src="images/coffeePreview.png" alt="Coffee Project" width="200px">
-                    <h3>Project 1 - Coffee</h3>
-                    <button onclick="window.location.href='projects/Caffe/indexCoffee.html'">Click here to open the
-                        project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/takeYouForwardPreview.png" alt="Take You Forward Project" width="200px">
-                    <h3>Project 2 - Take You Forward</h3>
-                    <button onclick="window.location.href='projects/TakeYouForward/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/hereAndNowPreview.png" alt="Here And Now Project" width="200px">
-                    <h3>Project 3 - Here And Now</h3>
-                    <button onclick="window.location.href='projects/HereAndNow/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/freeConsultationPreview.png" alt="Free Constultation Project" width="200px">
-                    <h3>Project 4 - Free Consultation</h3>
-                    <button onclick="window.location.href='projects/FreeConsultation/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/pinkTakeYouPreview.jpg" alt="Think Outside Project" width="200px">
-                    <h3>Project 5 - Take You Forward - Pink Edition</h3>
-                    <button onclick="window.location.href='projects/PinkTakeYouForward/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/discoverTheWorldPreview.png" alt="Discover The World Project" width="200px">
-                    <h3>Project 6 - Discover The World</h3>
-                    <button onclick="window.location.href='projects/DiscoverTheWorld/indexDiscover.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container bonus">
-                    <img src="images/musicpreview.jpg" alt="My Music Project" width="200px">
-                    <h3>Bonus Project - My Music</h3>
-                    <button onclick="window.location.href='projects/BonusProject/index.html'">Click here to
-                        open the project</button>
-                </div>
-            </div>
-            <h2>JavaScript Projects</h2>
-            <div class="projects-grid">
-                <div class="project-container">
-                    <img src="images/tickTacToePreview.png" alt="Tick Tac Toe Project" width="200px">
-                    <h3>Project 1 - Tic Tac Toe</h3>
-                    <button onclick="window.location.href='projects/JS1ticTac/indexTicTac.html'">Click here to open the
-                        project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/minesweeperPreview.png" alt="Minesweeper Project" width="200px">
-                    <h3>Project 2 - Minesweeper</h3>
-                    <button onclick="window.location.href='projects/JS2minesweeper/indexSweeper.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/checckersPreview.png" alt="Checkers Project" width="200px">
-                    <h3>Project 3 - Checkers</h3>
-                    <button onclick="window.location.href='projects/JS3checkers/indexCheckers.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/userPreview.png" alt="Users Project" width="200px">
-                    <h3>Project 4 - Users Simulator</h3>
-                    <button onclick="window.location.href='projects/JS4users/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/connectFourPreview.png" alt="2048 Project" width="200px">
-                    <h3>Project 5 - Connect Four</h3>
-                    <button onclick="window.location.href='projects/JS7connectFour/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/2048preview.png" alt="2048 Project" width="200px">
-                    <h3>Project 6 - 2048</h3>
-                    <button onclick="window.location.href='projects/JS62048/index.html'">Click here to
-                        open the project</button>
-                </div>
-                <div class="project-container">
-                    <img src="images/currencyPreview.png" alt="Currency Exchange Project" width="200px">
-                    <h3>Project 7 (bonus) - Currency Exchanger</h3>
-                    <button onclick="window.location.href='projects/JS5currency/index.html'">Click here to
-                        open the project</button>
-                </div>
-            </div>
-            <h2>React projects will be added soon</h2>
-        </section>
-        <section id="contact-me">
-            <form>
-                <h1>Contact Me</h1>
-                <label for="name">Full Name:</label><br>
-                <input type="text" id="name" name="name" required><br>
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email" required><br>
-                <label for="phone">Phone Number:</label><br>
-                <input type="tel" id="phone" name="phone" required><br>
-                <label for="message">Any message you want to add?</label><br>
-                <input type="text" id="message" name="message"><br>
-                <button type="submit" onclick="">Submit</button><br>
-            </form>
-            <img src="images/mailbackground.png" alt="Mail photo">
-        </section>
-        <nav class="Links">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="topNav"><div class="nav-container">
+  <a class="brand" href="#main"><img src="images/myPictureSquare.jpg" alt="" width="44" height="44">Ori Carmel</a>
+  <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="navbarNav" aria-label="Toggle navigation">☰</button>
+  <nav id="navbarNav" aria-label="Main navigation"><a href="#main">Home</a><a href="#about-me">About</a><a href="#projects">Projects</a><a href="#contact-me">Contact</a></nav>
+</div></header>
+<main class="container">
+<section id="main">
+  <img src="images/background4.png" alt="" class="hero-bg" fetchpriority="high">
+  <div class="hero-content"><p class="eyebrow">HTML · CSS · JavaScript</p><h1>My Portfolio<span>.</span></h1>
+  <p>Welcome! Explore the websites, games and tools I built while learning web development in 2024.</p>
+  <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+  <a class="button secondary" href="#about-me">About me</a></div>
+</section>
+<section id="logos" aria-label="Technologies used">
+  <h2>Built with</h2><div class="logos-container">
+  <img src="images/htmlLogoFinal.png" alt="HTML" width="48" height="48"><img src="images/cssLogoFinal.png" alt="CSS" width="48" height="48"><img src="images/bootstrapFinal.png" alt="Bootstrap" width="48" height="48"><img src="images/sassLogoFinal.png" alt="Sass" width="48" height="48"><img src="images/javascriptFinal.png" alt="JavaScript" width="48" height="48"></div>
+</section>
+<section id="about-me" class="panel">
+  <div class="about-me-text"><p class="eyebrow">A little about me</p><h2>Hi, I’m Ori.</h2><p>This is a collection of my early programming projects from 2024. I experimented with web design, JavaScript games and interactive apps — and when I wasn’t programming, I was probably playing bass or listening to music.</p>
+  <a class="button secondary" href="OriCarmel-Resume.pdf" target="_blank" rel="noopener noreferrer">View original CV ↗</a></div>
+  <img src="images/meWithBackgroundFull.jpg" alt="Ori Carmel" class="portrait" loading="lazy" decoding="async">
+</section>
+<section id="projects">
+  <div class="section-heading"><div><p class="eyebrow">My work</p><h2>Explore projects</h2></div><p class="project-count" id="project-count" aria-live="polite">14 projects</p></div>
+  <div class="filters" aria-label="Project filters"><div class="filter-buttons" role="group" aria-label="Category">
+  <button data-filter="all" aria-pressed="true">All</button><button data-filter="web" aria-pressed="false">Websites</button><button data-filter="games" aria-pressed="false">Games</button><button data-filter="apps" aria-pressed="false">Apps</button></div>
+  <label class="search"><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects…"></label></div>
+  <div class="projects-grid"><article class="project-container" data-category="web" data-search="Coffee A minimalist coffee landing page. HTML &amp; CSS">
+ <a class="preview" href="projects/Caffe/CoffeeProject/projectCoffee.html" aria-label="View site Coffee"><img src="images/coffeePreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Coffee</h3><p>A minimalist coffee landing page.</p>
+ <div class="card-actions"><a class="button primary" href="projects/Caffe/CoffeeProject/projectCoffee.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/Caffe/indexCoffee.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="Take You Forward A promotional landing page. HTML &amp; CSS">
+ <a class="preview" href="projects/TakeYouForward/TakeYouForwardProject/takeYou.html" aria-label="View site Take You Forward"><img src="images/takeYouForwardPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Take You Forward</h3><p>A promotional landing page.</p>
+ <div class="card-actions"><a class="button primary" href="projects/TakeYouForward/TakeYouForwardProject/takeYou.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/TakeYouForward/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="Here and Now A colorful signup page. HTML &amp; CSS">
+ <a class="preview" href="projects/HereAndNow/HereAndNowProject/hereAndNow.html" aria-label="View site Here and Now"><img src="images/hereAndNowPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Here and Now</h3><p>A colorful signup page.</p>
+ <div class="card-actions"><a class="button primary" href="projects/HereAndNow/HereAndNowProject/hereAndNow.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/HereAndNow/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="Free Consultation A responsive consultation landing page. HTML &amp; CSS">
+ <a class="preview" href="projects/FreeConsultation/FreeConsultationProject/freeConsultationProject.html" aria-label="View site Free Consultation"><img src="images/freeConsultationPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Free Consultation</h3><p>A responsive consultation landing page.</p>
+ <div class="card-actions"><a class="button primary" href="projects/FreeConsultation/FreeConsultationProject/freeConsultationProject.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/FreeConsultation/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="Take You Forward · Pink A distinctive pink landing page. HTML &amp; CSS">
+ <a class="preview" href="projects/PinkTakeYouForward/PinkTakeYouForwardProject/PinkTakeYou.html" aria-label="View site Take You Forward · Pink"><img src="images/pinkTakeYouPreview.jpg" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Take You Forward · Pink</h3><p>A distinctive pink landing page.</p>
+ <div class="card-actions"><a class="button primary" href="projects/PinkTakeYouForward/PinkTakeYouForwardProject/PinkTakeYou.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/PinkTakeYouForward/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="Discover the World A photography and travel gallery. HTML &amp; CSS">
+ <a class="preview" href="projects/DiscoverTheWorld/DiscoverProject/discoverProject.html" aria-label="View site Discover the World"><img src="images/discoverTheWorldPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>Discover the World</h3><p>A photography and travel gallery.</p>
+ <div class="card-actions"><a class="button primary" href="projects/DiscoverTheWorld/DiscoverProject/discoverProject.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/DiscoverTheWorld/indexDiscover.html">Details</a></div></div></article>
+<article class="project-container" data-category="web" data-search="My Music A personal music-themed website. HTML &amp; CSS">
+ <a class="preview" href="projects/BonusProject/MyMusicProject/musicProject.html" aria-label="View site My Music"><img src="images/musicpreview.jpg" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">HTML & CSS</p><h3>My Music</h3><p>A personal music-themed website.</p>
+ <div class="card-actions"><a class="button primary" href="projects/BonusProject/MyMusicProject/musicProject.html">View site <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/BonusProject/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="games" data-search="Tic-Tac-Toe Classic two-player strategy on a 3 × 3 board. JavaScript · Game">
+ <a class="preview" href="projects/JS1ticTac/js1Project/ticTacToe.html" aria-label="Play Tic-Tac-Toe"><img src="images/tickTacToePreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · Game</p><h3>Tic-Tac-Toe</h3><p>Classic two-player strategy on a 3 × 3 board.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS1ticTac/js1Project/ticTacToe.html">Play <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS1ticTac/indexTicTac.html">Details</a></div></div></article>
+<article class="project-container" data-category="games" data-search="Minesweeper Reveal safe cells and flag the mines. JavaScript · Game">
+ <a class="preview" href="projects/JS2minesweeper/js2project/mineSweeper.html" aria-label="Play Minesweeper"><img src="images/minesweeperPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · Game</p><h3>Minesweeper</h3><p>Reveal safe cells and flag the mines.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS2minesweeper/js2project/mineSweeper.html">Play <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS2minesweeper/indexSweeper.html">Details</a></div></div></article>
+<article class="project-container" data-category="games" data-search="Checkers Two-player board game with captures and kings. JavaScript · Game">
+ <a class="preview" href="projects/JS3checkers/js3project/checkers.html" aria-label="Play Checkers"><img src="images/checckersPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · Game</p><h3>Checkers</h3><p>Two-player board game with captures and kings.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS3checkers/js3project/checkers.html">Play <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS3checkers/indexCheckers.html">Details</a></div></div></article>
+<article class="project-container" data-category="apps" data-search="Users Simulator A local-only demo of user registration and management. Use fictional data. JavaScript · App">
+ <a class="preview" href="projects/JS4users/usersProject/login.html" aria-label="Open demo Users Simulator"><img src="images/userPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · App</p><h3>Users Simulator</h3><p>A local-only demo of user registration and management. Use fictional data.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS4users/usersProject/login.html">Open demo <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS4users/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="games" data-search="Connect Four Drop tokens and connect four in a row. JavaScript · Game">
+ <a class="preview" href="projects/JS7connectFour/connectFourProject/connectFour.html" aria-label="Play Connect Four"><img src="images/connectFourPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · Game</p><h3>Connect Four</h3><p>Drop tokens and connect four in a row.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS7connectFour/connectFourProject/connectFour.html">Play <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS7connectFour/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="games" data-search="2048 Slide and merge tiles to reach 2048. JavaScript · Game">
+ <a class="preview" href="projects/JS62048/2048project/2048.html" aria-label="Play 2048"><img src="images/2048preview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · Game</p><h3>2048</h3><p>Slide and merge tiles to reach 2048.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS62048/2048project/2048.html">Play <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS62048/index.html">Details</a></div></div></article>
+<article class="project-container" data-category="apps" data-search="Currency Exchanger Convert amounts between currencies using live rates. JavaScript · App">
+ <a class="preview" href="projects/JS5currency/currencyProject/index.html" aria-label="Open demo Currency Exchanger"><img src="images/currencyPreview.png" alt="" loading="lazy" decoding="async"></a>
+ <div class="card-content"><p class="eyebrow">JavaScript · App</p><h3>Currency Exchanger</h3><p>Convert amounts between currencies using live rates.</p>
+ <div class="card-actions"><a class="button primary" href="projects/JS5currency/currencyProject/index.html">Open demo <span aria-hidden="true">↗</span></a><a class="button secondary" href="projects/JS5currency/index.html">Details</a></div></div></article></div><p id="empty-result" hidden>No projects match your search.</p>
+</section>
+<section id="contact-me" class="panel contact"><div><p class="eyebrow">Get in touch</p><h2>Contact me</h2><p>Connect with me or explore my code. This archived portfolio doesn’t collect or store contact messages.</p><a class="button primary" href="mailto:ori3carmel@gmail.com">Open email app ↗</a></div>
+<img src="images/mailbackground.png" alt="" loading="lazy" decoding="async"></section>
+<nav class="Links">
             <div class="link-container">
                 <div class="facebookLink">
                     <a href="https://www.facebook.com/ori.carmel.7/" target="_blank" rel="noopener noreferrer">
@@ -199,7 +108,7 @@
                     </a>
                 </div>
                 <div class="whatsappLink">
-                    <a href="https://wa.me/+972547998897?text=" target="_blank" rel="noopener noreferrer">
+                    <a href="https://wa.me/972547998897?text=" target="_blank" rel="noopener noreferrer">
                         <img src="images/whatsapplogo.png" alt="whatsAppLogo" width="70"><br>
                         Whatsapp
                     </a>
@@ -219,14 +128,20 @@
                 </div>
             </div>
         </nav>
-    </div>
-    <section id="bottom">
-        <div>Built and designed by Ori Carmel ©</div>
-    </section>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-</body>
-
-
-</html>
+</main>
+<footer id="bottom"><div>Built by Ori Carmel · Original projects from 2024</div><a href="https://carmelori.github.io/PortfolioProject/">Original portfolio ↗</a></footer>
+<script>
+(() => {
+  const menu = document.getElementById('menu-toggle'), nav = document.getElementById('navbarNav');
+  const closeMenu = () => { menu.setAttribute('aria-expanded','false'); nav.classList.remove('open'); };
+  menu.addEventListener('click', () => { const open=menu.getAttribute('aria-expanded')==='true'; if(open) closeMenu(); else { menu.setAttribute('aria-expanded','true'); nav.classList.add('open'); } });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown', event => { if(event.key==='Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+  const buttons=[...document.querySelectorAll('[data-filter]')], cards=[...document.querySelectorAll('[data-category]')], input=document.getElementById('project-search');
+  let category='all';
+  function filter() { const q=input.value.trim().toLowerCase(); let count=0; cards.forEach(card=>{ const show=(category==='all'||card.dataset.category===category)&&card.dataset.search.toLowerCase().includes(q); card.hidden=!show; count+=Number(show); }); document.getElementById('project-count').textContent=count+' project'+(count===1?'':'s'); document.getElementById('empty-result').hidden=count!==0; }
+  buttons.forEach(button=>button.addEventListener('click',()=>{ category=button.dataset.filter; buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button))); filter(); }));
+  input.addEventListener('input',filter);
+})();
+</script>
+</body></html>
