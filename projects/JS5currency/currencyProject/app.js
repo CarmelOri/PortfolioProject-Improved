@@ -1,81 +1,30 @@
-const apiKey = "a8c0f3d4fdd457348ccb7bce";
-
-async function getCurrenciesCodes() {
-    try {
-        let response = await fetch(
-            `https://v6.exchangerate-api.com/v6/${apiKey}/codes`
-        );
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        let data = await response.json();
-        let codes = data.supported_codes.map((item) => item[0]);
-        return codes;
-    } catch (error) {
-        console.log("Error fetching currency codes:", error);
+document.addEventListener('DOMContentLoaded', () => {
+    const amount=document.getElementById('amount'),from=document.getElementById('from-currency'),to=document.getElementById('to-currency'),convert=document.getElementById('convert'),result=document.getElementById('result');
+    result.setAttribute('role','status');
+    amount.min='0';amount.step='any';
+    let rates=null, updated='';
+    const attribution=document.createElement('p');
+    attribution.style.cssText='font-size:.8rem;text-align:center;margin-top:1rem';
+    const source=document.createElement('a');source.href='https://www.exchangerate-api.com';source.textContent='Rates by ExchangeRate-API';source.target='_blank';source.rel='noopener noreferrer';attribution.append(source);result.after(attribution);
+    async function load(){
+        convert.disabled=true;result.textContent='Loading currency rates…';
+        try{
+            const response=await fetch('https://open.er-api.com/v6/latest/USD');
+            if(!response.ok)throw Error('Rate source unavailable');
+            const data=await response.json();if(data.result!=='success'||!data.rates)throw Error('Invalid data');
+            rates=data.rates;updated=new Date(data.time_last_update_unix*1000).toLocaleDateString();
+            const codes=Object.keys(rates).sort();
+            [from,to].forEach(select=>select.replaceChildren(...codes.map(code=>new Option(code,code))));
+            from.value='USD';to.value=codes.includes('ILS')?'ILS':'EUR';
+            result.textContent='Choose currencies and enter an amount.';convert.disabled=false;
+        }catch{result.textContent='Could not load daily exchange rates. Check your connection and try again.';convert.disabled=false;}
     }
-}
-
-async function populateSelectors() {
-    let codes = await getCurrenciesCodes();
-    if (!codes) {
-        console.error("Failed to fetch currency codes.");
-        return;
-    }
-    let fromSelector = document.getElementById("from-currency");
-    let toSelector = document.getElementById("to-currency");
-    codes.forEach((code) => {
-        let newOption = `<option value="${code}">${code}</option>`;
-        fromSelector.innerHTML += newOption;
-        toSelector.innerHTML += newOption;
+    convert.addEventListener('click',()=>{
+        if(!rates){load();return;}
+        const value=Number(amount.value);
+        if(!amount.value.trim()||!Number.isFinite(value)||value<0){result.textContent='Enter a valid non-negative amount.';return;}
+        const converted=value/rates[from.value]*rates[to.value];
+        result.textContent=converted.toLocaleString(undefined,{maximumFractionDigits:2,minimumFractionDigits:2})+' '+to.value+' · Indicative daily rate ('+updated+')';
     });
-}
-
-
-async function convert(amount, from, to) {
-    try {
-        let response = await fetch(
-            `https://v6.exchangerate-api.com/v6/${apiKey}/latest/${from}`
-        );
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        let data = await response.json();
-        let rate = data.conversion_rates[to];
-        if (!rate) {
-            throw new Error(`Conversion rate for ${to} not found.`);
-        }
-        return rate * amount;
-    } catch (error) {
-        console.log("Error during conversion:", error);
-    }
-}
-
-
-document.addEventListener('DOMContentLoaded', (event) => {
-    populateSelectors();
-
-
-    document.getElementById("convert").addEventListener("click", async () => {
-        let amount = document.getElementById("amount").value;
-        let fromCurrency = document.getElementById("from-currency").value;
-        let toCurrency = document.getElementById("to-currency").value;
-
-        if (amount === "" || isNaN(amount)) {
-            alert("Please enter a valid amount");
-            return;
-        }
-
-        let result = await convert(amount, fromCurrency, toCurrency);
-
-        if (result) {
-            document.getElementById("result").textContent = `Converted amount: ${result.toFixed(2)}`;
-        } else {
-            document.getElementById("result").textContent = "Conversion failed. Please try again.";
-        }
-    });
+    load();
 });
-
-
-
-
