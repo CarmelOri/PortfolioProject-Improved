@@ -127,3 +127,4 @@ button:active,
         font-size: 0.9rem;
     }
 }
+*{box-sizing:border-box}body{height:auto;min-height:100dvh;padding:10px}.container{width:min(100%,720px);padding:12px}.minesweeper{width:min(100%,650px);grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-template-rows:none;gap:3px;padding:5px}.cell{width:100%;height:auto;aspect-ratio:1;min-width:0;padding:0;border:0;font-size:clamp(.9rem,4vw,1.35rem);touch-action:manipulation}.cell:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:1px}#game-status{margin:6px;font-size:1.05rem;min-height:1.4em}@media(max-width:620px){.container{max-width:400px}.minesweeper{max-width:330px}h1{margin:8px 0}#controls,#timer{margin-bottom:5px}}

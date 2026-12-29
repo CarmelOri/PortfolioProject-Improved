@@ -1,4 +1,4 @@
-const boardSize = { rows: 7, cols: 14 };
+const boardSize = matchMedia('(max-width: 620px)').matches ? { rows:14, cols:7 } : { rows:7, cols:14 };
 const mineCount = 20;
 let board = [];
 let isGameActive = true;
@@ -12,6 +12,9 @@ const minesweeperElement = document.getElementById('minesweeper');
 const restartButton = document.getElementById('restart');
 const toggleButton = document.getElementById('toggle');
 const timerElement = document.getElementById('timer');
+minesweeperElement.style.setProperty('--columns',boardSize.cols);
+const status = document.createElement('p'); status.id='game-status';status.setAttribute('role','status');timerElement.after(status);
+const setModeLabel=()=>{toggleButton.textContent=isMarking?'Mode: Flag':'Mode: Reveal';toggleButton.setAttribute('aria-pressed',String(isMarking));};
 
 const initializeBoard = () => {
     board = Array.from({ length: boardSize.rows }, () =>
@@ -59,8 +62,8 @@ const renderBoard = () => {
     minesweeperElement.innerHTML = '';
     for (let row = 0; row < boardSize.rows; row++) {
         for (let col = 0; col < boardSize.cols; col++) {
-            const cellElement = document.createElement('div');
-            cellElement.classList.add('cell');
+            const cellElement = document.createElement('button');
+            cellElement.classList.add('cell'); cellElement.type='button';
             cellElement.dataset.row = row;
             cellElement.dataset.col = col;
 
@@ -77,7 +80,9 @@ const renderBoard = () => {
                 cellElement.textContent = '⚠️';
             }
 
+            cellElement.setAttribute('aria-label', 'Row '+(row+1)+', column '+(col+1)+': '+(board[row][col].revealed?(board[row][col].mine?'mine':board[row][col].adjacentMines+' nearby mines'):board[row][col].marked?'flagged':'hidden'));
             cellElement.addEventListener('click', handleCellClick);
+            cellElement.addEventListener('contextmenu', e=>{e.preventDefault();if(isGameActive&&!board[row][col].revealed){board[row][col].marked=!board[row][col].marked;renderBoard();}});
             minesweeperElement.appendChild(cellElement);
         }
     }
@@ -86,11 +91,13 @@ const renderBoard = () => {
 const handleCellClick = (event) => {
     if (!isGameActive) return;
 
-    const row = parseInt(event.target.dataset.row);
-    const col = parseInt(event.target.dataset.col);
+    const row = parseInt(event.currentTarget.dataset.row);
+    const col = parseInt(event.currentTarget.dataset.col);
 
     if (board[row][col].revealed) return;
 
+    if (isMarking) { board[row][col].marked = !board[row][col].marked; renderBoard(); return; }
+    if (board[row][col].marked) return;
     if (isFirstClick) {
         isFirstClick = false;
         placeMines(row, col);
@@ -98,10 +105,7 @@ const handleCellClick = (event) => {
         timer = setInterval(updateTimer, 1000);
     }
 
-    if (isMarking) {
-        board[row][col].marked = !board[row][col].marked;
-    } else {
-        if (board[row][col].marked) return;
+    {
 
         if (board[row][col].mine) {
             revealAllMines();
@@ -122,7 +126,7 @@ const handleCellClick = (event) => {
 };
 
 const revealCell = (row, col) => {
-    if (row < 0 || row >= boardSize.rows || col < 0 || col >= boardSize.cols || board[row][col].revealed) return;
+    if (row < 0 || row >= boardSize.rows || col < 0 || col >= boardSize.cols || (board[row][col].revealed || board[row][col].marked || board[row][col].mine)) return;
 
     board[row][col].revealed = true;
 
@@ -157,7 +161,7 @@ const checkWin = () => {
 };
 
 const setStatusMessage = (message) => {
-    setTimeout(() => alert(message), 100);
+    status.textContent = message;
 };
 
 const handleRestartGame = () => {
@@ -171,13 +175,13 @@ const handleRestartGame = () => {
     initializeBoard();
     renderBoard();
     toggleButton.classList.remove('active');
-    toggleButton.textContent = 'Marking Mode';
+    setModeLabel(); status.textContent = 'Find all safe cells';
 };
 
 const toggleMarkingMode = () => {
     isMarking = !isMarking;
     toggleButton.classList.toggle('active');
-    toggleButton.textContent = isMarking ? 'Marking Mode' : 'Revealing Mode';
+    setModeLabel();
 };
 
 const updateTimer = () => {
@@ -192,8 +196,7 @@ const updateTimerDisplay = () => {
 restartButton.addEventListener('click', handleRestartGame);
 toggleButton.addEventListener('click', toggleMarkingMode);
 
-initializeBoard();
-renderBoard();
+handleRestartGame();
 
 
 
