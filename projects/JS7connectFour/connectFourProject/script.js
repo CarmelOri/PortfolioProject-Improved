@@ -19,6 +19,7 @@ function handleColumnClick(e) {
             columnCells[i].classList.add(currentPlayer);
             gameState[columnIndex][i] = currentPlayer;
             checkWin();
+            if (!gameActive) return;
             currentPlayer = currentPlayer === 'player1' ? 'player2' : 'player1';
             statusDisplay.textContent = `${currentPlayer === 'player1' ? "Player 1's" : "Player 2's"} turn`;
             return;
@@ -44,7 +45,7 @@ function checkWin() {
             for (let { x: dx, y: dy } of directions) {
                 if (checkDirection(x, y, dx, dy)) {
                     gameActive = false;
-                    alert(`${gameState[x][y] === 'player1' ? 'Red' : 'Yellow'} wins!`);
+                    for (let i=0;i<4;i++) columns[x+dx*i].querySelectorAll('div')[y+dy*i].classList.add('winning');
                     statusDisplay.textContent = `${gameState[x][y] === 'player1' ? "Player 1" : "Player 2"} wins!`;
                     return;
                 }
@@ -55,7 +56,7 @@ function checkWin() {
 
     if (gameState.every(column => column.every(cell => cell !== null))) {
         gameActive = false;
-        alert("It's a draw!");
+        
         statusDisplay.textContent = "It's a draw!";
     }
 }
@@ -87,7 +88,7 @@ function checkDirection(x, y, dx, dy) {
 function resetGame() {
     gameState = Array(7).fill(null).map(() => Array(6).fill(null));
     columns.forEach(column => column.querySelectorAll('div').forEach(cell => {
-        cell.classList.remove('player1', 'player2');
+        cell.classList.remove('player1', 'player2','winning');
     }));
     gameActive = true;
     currentPlayer = 'player1';
@@ -95,7 +96,8 @@ function resetGame() {
 }
 
 
-columns.forEach(column => column.addEventListener('click', handleColumnClick));
+statusDisplay.setAttribute('role','status');
+columns.forEach((column,index) => {column.tabIndex=0;column.setAttribute('role','button');column.setAttribute('aria-label','Drop into column '+(index+1));column.addEventListener('click', handleColumnClick);column.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();column.click();}});});
 resetButton.addEventListener('click', resetGame);
 
 
