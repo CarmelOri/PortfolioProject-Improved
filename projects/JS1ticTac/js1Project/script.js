@@ -4,6 +4,10 @@ const restartButton = document.getElementById('restart');
 let board = ['', '', '', '', '', '', '', '', ''];
 let currentPlayer = 'X';
 let isGameActive = true;
+const status = document.createElement('p');
+status.id = 'game-status'; status.setAttribute('role','status');
+boardElement.before(status);
+status.textContent = 'X’s turn';
 
 const winningConditions = [
     [0, 1, 2],
@@ -27,6 +31,7 @@ const handleResultValidation = () => {
             continue;
         }
         if (a === b && b === c) {
+            winCondition.forEach(index => cells[index].classList.add('winning'));
             roundWon = true;
             break;
         }
@@ -45,14 +50,15 @@ const handleResultValidation = () => {
     }
 
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+    setStatusMessage(currentPlayer + '’s turn');
 };
 
 const setStatusMessage = (message) => {
-    setTimeout(() => alert(message), 100);
+    status.textContent = message;
 };
 
 const handleCellClick = (event) => {
-    const clickedCell = event.target;
+    const clickedCell = event.currentTarget;
     const clickedCellIndex = parseInt(clickedCell.getAttribute('data-index'));
 
     if (board[clickedCellIndex] !== '' || !isGameActive) {
@@ -61,6 +67,7 @@ const handleCellClick = (event) => {
 
     board[clickedCellIndex] = currentPlayer;
     clickedCell.textContent = currentPlayer;
+    clickedCell.setAttribute('aria-label','Cell '+(clickedCellIndex+1)+': '+currentPlayer);
     handleResultValidation();
 };
 
@@ -69,12 +76,14 @@ const handleRestartGame = () => {
     isGameActive = true;
     currentPlayer = 'X';
 
-    cells.forEach(cell => {
+    setStatusMessage('X’s turn');
+    cells.forEach((cell,index) => {
+        cell.classList.remove('winning'); cell.setAttribute('aria-label','Cell '+(index+1)+': empty');
         cell.textContent = '';
     });
 };
 
-cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+cells.forEach((cell,index) => { cell.tabIndex=0; cell.setAttribute('role','button'); cell.setAttribute('aria-label','Cell '+(index+1)+': empty'); cell.addEventListener('click',handleCellClick); cell.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();cell.click();}}); });
 restartButton.addEventListener('click', handleRestartGame);
 
 

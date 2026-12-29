@@ -64,3 +64,4 @@ button:hover {
     background-color: #20232a;
     color: #61dafb;
 }
+*{box-sizing:border-box}body{min-height:100dvh;height:auto;padding:16px}.container{width:min(100%,380px)}.board{width:min(100%,340px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto)}.cell{width:100%;height:auto;aspect-ratio:1;font-size:clamp(2rem,12vw,3rem)}.cell.winning{background:#164d42;color:#bbffda;box-shadow:inset 0 0 0 3px #66e4b0}#game-status{font-size:1.2rem;min-height:1.5em}.cell:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
