@@ -2,160 +2,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = document.querySelector('#grid-container');
     const scoreDisplay = document.getElementById('score');
     const highScoreDisplay = document.getElementById('high-score');
-    const restartButton = document.getElementById('restart-button');
-    const upButton = document.getElementById('up-button');
-    const downButton = document.getElementById('down-button');
-    const leftButton = document.getElementById('left-button');
-    const rightButton = document.getElementById('right-button');
-
-    let squares = [];
-    let score = 0;
-    let highScore = 0;
-
-    function createGrid() {
-        grid.innerHTML = '';
-        squares = [];
-        for (let i = 0; i < 16; i++) {
-            let square = document.createElement('div');
-            square.classList.add('grid-cell');
-            grid.appendChild(square);
-            squares.push(square);
-        }
-        generate();
-        generate();
+    const status = document.createElement('p');
+    status.id = 'game-status'; status.setAttribute('role','status');
+    grid.after(status);
+    let values = Array(16).fill(0), score = 0, highScore = 0, ended = false, won = false;
+    const key = 'portfolio-improved:2048:best';
+    try { highScore = Number(localStorage.getItem(key)) || 0; } catch {}
+    const cells = Array.from({length:16},()=>{const el=document.createElement('div');el.className='grid-cell';grid.appendChild(el);return el;});
+    function spawn() {
+        const available=values.flatMap((v,i)=>v===0?[i]:[]);
+        if(available.length) values[available[Math.floor(Math.random()*available.length)]]=Math.random()<0.9?2:4;
     }
-
-    function generate() {
-        let emptySquares = squares.filter(square => square.innerHTML == '');
-        if (emptySquares.length > 0) {
-            let randomSquare = emptySquares[Math.floor(Math.random() * emptySquares.length)];
-            const newValue = Math.random() < 0.9 ? 2 : 4;
-            randomSquare.innerHTML = newValue;
-            randomSquare.setAttribute('data-value', newValue);
-            animateTile(randomSquare);
-            checkForGameOver();
-        }
+    function render() {
+        cells.forEach((el,i)=>{el.textContent=values[i]||'';el.dataset.value=values[i]||'';});
+        scoreDisplay.textContent=score; highScore=Math.max(highScore,score);highScoreDisplay.textContent=highScore;
+        try {localStorage.setItem(key,String(highScore));} catch {}
     }
-
+    function mergeLine(line) {
+        const compact=line.filter(Boolean), result=[];
+        for(let i=0;i<compact.length;i++){
+            if(compact[i]===compact[i+1]){const merged=compact[i]*2;result.push(merged);score+=merged;i++;}
+            else result.push(compact[i]);
+        }
+        return [...result,...Array(4-result.length).fill(0)];
+    }
+    function canMove() {
+        return values.includes(0) || values.some((v,i)=>(i%4<3&&v===values[i+1])||(i<12&&v===values[i+4]));
+    }
     function move(direction) {
-        let moved = false;
-        let previousState = squares.map(square => square.innerHTML);
-
-        for (let i = 0; i < 4; i++) {
-            let rowOrColumn;
-            if (direction === 'right' || direction === 'left') {
-                rowOrColumn = [i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 3];
-            } else {
-                rowOrColumn = [i, i + 4, i + 8, i + 12];
-            }
-
-            let values = rowOrColumn.map(index => parseInt(squares[index].innerHTML) || 0);
-            let mergedValues = mergeValues(values, direction);
-
-            mergedValues.forEach((value, index) => {
-                if (squares[rowOrColumn[index]].innerHTML != value.toString()) {
-                    moved = true;
-                }
-                squares[rowOrColumn[index]].innerHTML = value ? value : '';
-                setTileData(rowOrColumn[index]);
-            });
+        if(ended)return;
+        const previous=values.slice();
+        for(let i=0;i<4;i++){
+            let indices=direction==='left'||direction==='right'?[i*4,i*4+1,i*4+2,i*4+3]:[i,i+4,i+8,i+12];
+            if(direction==='right'||direction==='down')indices.reverse();
+            const next=mergeLine(indices.map(index=>values[index]));
+            indices.forEach((index,j)=>values[index]=next[j]);
         }
-
-        let currentState = squares.map(square => square.innerHTML);
-        if (moved || !arraysEqual(previousState, currentState)) {
-            updateScore();
-            generate();
-        }
+        if(previous.some((v,i)=>v!==values[i]))spawn();
+        render();
+        if(!won&&values.some(v=>v>=2048)){won=true;status.textContent='You reached 2048! Keep playing.';}
+        if(!canMove()){ended=true;status.textContent='Game over! Restart to try again.';}
     }
-
-    function mergeValues(values, direction) {
-        if (direction === 'right' || direction === 'down') {
-            values = values.reverse();
-        }
-
-        let mergedValues = [];
-        for (let i = 0; i < values.length; i++) {
-            if (values[i] !== 0) {
-                if (mergedValues.length > 0 && mergedValues[mergedValues.length - 1] === values[i]) {
-                    mergedValues[mergedValues.length - 1] *= 2;
-                    score += mergedValues[mergedValues.length - 1];
-                } else {
-                    mergedValues.push(values[i]);
-                }
-            }
-        }
-
-        while (mergedValues.length < 4) {
-            mergedValues.push(0);
-        }
-
-        if (direction === 'right' || direction === 'down') {
-            mergedValues = mergedValues.reverse();
-        }
-
-        return mergedValues;
-    }
-
-    function setTileData(index) {
-        let value = squares[index].innerHTML;
-        squares[index].setAttribute('data-value', value);
-    }
-
-    function updateScore() {
-        scoreDisplay.innerText = score;
-        if (score > highScore) {
-            highScore = score;
-            highScoreDisplay.innerText = highScore;
-        }
-    }
-
-    function checkForGameOver() {
-        let zeros = squares.filter(square => square.innerHTML == '').length;
-        let canMove = false;
-        for (let i = 0; i < 4; i++) {
-            for (let j = 0; j < 4; j++) {
-                let current = parseInt(squares[i * 4 + j].innerHTML) || 0;
-                let right = j < 3 ? parseInt(squares[i * 4 + j + 1].innerHTML) || 0 : 0;
-                let down = i < 3 ? parseInt(squares[(i + 1) * 4 + j].innerHTML) || 0 : 0;
-
-                if (current === right || current === down) {
-                    canMove = true;
-                }
-            }
-        }
-
-        if (zeros === 0 && !canMove) {
-            alert('Game Over!');
-        }
-    }
-
-    function arraysEqual(a, b) {
-        return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((val, index) => val === b[index]);
-    }
-
-    function animateTile(tile) {
-        tile.style.transform = 'scale(1.2)';
-        setTimeout(() => {
-            tile.style.transform = 'scale(1)';
-        }, 200);
-    }
-
-    function restartGame() {
-        score = 0;
-        scoreDisplay.innerText = score;
-        createGrid();
-    }
-
-    upButton.addEventListener('click', () => move('up'));
-    downButton.addEventListener('click', () => move('down'));
-    leftButton.addEventListener('click', () => move('left'));
-    rightButton.addEventListener('click', () => move('right'));
-
-    restartButton.addEventListener('click', restartGame);
-
-    createGrid();
+    function restart(){values=Array(16).fill(0);score=0;ended=false;won=false;status.textContent='Swipe, use arrow keys or tap the arrows.';spawn();spawn();render();}
+    ['up','down','left','right'].forEach(dir=>document.getElementById(dir+'-button').addEventListener('click',()=>move(dir)));
+    document.getElementById('restart-button').addEventListener('click',restart);
+    document.addEventListener('keydown',e=>{const dir={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(dir){e.preventDefault();move(dir);}});
+    let start=null;
+    grid.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;start={x:e.clientX,y:e.clientY,id:e.pointerId};try{grid.setPointerCapture(e.pointerId);}catch{}});
+    grid.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));});
+    grid.addEventListener('pointercancel',()=>{start=null;});
+    restart();
 });
-
-
-
-

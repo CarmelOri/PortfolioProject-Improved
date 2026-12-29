@@ -194,3 +194,4 @@ p {
 #right-button:active {
     background-color: #555;
 }
+*{box-sizing:border-box}body{height:auto;min-height:100dvh;padding:12px}#grid-container{touch-action:none;max-width:min(100%,360px)}.grid-cell{font-size:clamp(1.1rem,6.5vw,2rem);min-width:0}#score-container{font-size:1.15em}#game-status{text-align:center;color:white;font-size:0.95rem;margin:0 0 18px}button:focus-visible{outline:3px solid white;outline-offset:3px}
